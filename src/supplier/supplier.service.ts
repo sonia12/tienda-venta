@@ -81,21 +81,14 @@ export class SupplierService {
        })
     
       }else{
-        const normalizar = term.toLocaleLowerCase().trim().replace(/\s+/g, ' ').replace(/[\u0300-\u036f]/g, '')
-        const queryBuilder = this.supplierRepository.createQueryBuilder('supplier')
-        supplier = await queryBuilder
-        .where('LOWER(supplier.name) = :name', {
-        name:normalizar
-          
-        })
-        .orWhere('supplier.phone = :phone', {
-          phone: term.trim()
-        })
-          .leftJoinAndSelect('supplier.ProdSupplier', 'prodSupplier')
-          .getOne()
+        supplier = await this.supplierRepository
+      .createQueryBuilder('supplier')
+      .where('supplier.nit = :nit', { nit: term.trim() })
+      .leftJoinAndSelect('supplier.ProdSupplier', 'prodSupplier')
+      .getOne();
         }
     if(!supplier){
-      throw new NotFoundException(`no existe la categoria N° ${term}`)
+      throw new NotFoundException(`No existe el proveedor con término ${term}`)
     }
 
    if(user.roles.includes(ValidRoles.Employee) && !user.roles.includes(ValidRoles.Admin) && !user.roles.includes(ValidRoles.Owner)){

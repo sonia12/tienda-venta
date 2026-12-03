@@ -122,7 +122,8 @@ export class CategoryService {
       isActive: updateCategory.isActive,
       by_user:{
         id:user.id,
-        name: user.fullname
+        name: user.fullname,
+        roles: user.roles
       }
     }
 

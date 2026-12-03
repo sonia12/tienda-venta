@@ -114,6 +114,7 @@ export class ProductService {
       registeredBy: {
         id: user.id,
         name: user.fullname,
+        roles: user.roles
 
     }
   }
@@ -248,10 +249,12 @@ export class ProductService {
 
 
   private handleException(error: any, productName:string){
-        if(error === '23505'){
-          throw new BadRequestException(`ya existe en la base de datos la categoria ${productName}`)
+    const code = error?.code ?? error?.driverError?.code;
+
+    if(code === '23505'){
+          throw new BadRequestException(`Ya existe un producto con el nombre "${productName}"`)
         }
         console.log(error)
-        throw new InternalServerErrorException(`no creaste una categoria- check server log`)
+        throw new InternalServerErrorException(`No se pudo crear o actualizar el producto - revisa los logs del servidor`)
       }
 }
