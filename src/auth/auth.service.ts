@@ -88,10 +88,15 @@ export class AuthService {
       })
 
       await this.userRepository.save(createUser)
-      const {password:_, ...userWithoutPass} = createUser  // para que no se muestre el pass 
+      const {password:_, reportTo, ...userWithoutPass} = createUser  // para que no se muestre el pass 
       return {
           ...userWithoutPass,
-              token:this.getJwtToken({id: createUser.id}) //2
+          reportTo: {
+            fullName: reportTo?.fullname,
+            role: reportTo?.roles
+
+          },
+          token:this.getJwtToken({id: createUser.id}) //2
 
       }
           
@@ -116,10 +121,14 @@ export class AuthService {
     await this.userRepository.save(createEmployee);
 
     
-    const { password: _, ...userWithoutPass } = createEmployee;
+    const { password: _, reportTo, ...userWithoutPass } = createEmployee;
 
     return {
       ...userWithoutPass,
+      reportTo:{
+        fullName: reportTo?.fullname,
+        roles:reportTo?.roles,
+      },
       token: this.getJwtToken({ id: createEmployee.id }),
     };
 

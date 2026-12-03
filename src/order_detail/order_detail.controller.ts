@@ -12,7 +12,7 @@ import { User } from '../auth/entities/user.entity';
 export class OrderDetailController {
   constructor(private readonly orderDetailService: OrderDetailService) {}
 
-  @Post(':orderId/details')
+  @Post(':orderId')
   @Auth(ValidRoles.Employee)
   create(
     @Param('orderId', ParseUUIDPipe) orderId:string, //a

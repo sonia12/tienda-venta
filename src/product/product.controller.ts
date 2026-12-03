@@ -44,7 +44,7 @@ export class ProductController {
   }
 
   @Patch(':id/incrementStock')
-  @Auth(ValidRoles.Admin)
+  @Auth(ValidRoles.Admin, ValidRoles.Owner)
   incrementStock(
   @Param('id', ParseUUIDPipe) id: string,
   @Body() incrementStockDto: IncrementStockDto,

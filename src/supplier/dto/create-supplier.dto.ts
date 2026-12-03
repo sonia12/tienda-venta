@@ -20,7 +20,8 @@ export class CreateSupplierDto {
     @Length(1,50)
     city?: string
 
+    @IsOptional()
     @IsString()
     @Length(1,15)
-    phone!: string
+    phone?: string
 }
